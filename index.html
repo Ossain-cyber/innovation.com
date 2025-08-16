@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+        color: #222;
+        overflow-x: hidden;
+    }
+
+    /* Floating shapes background */
+    .shapes span {
+        position: fixed;
+        display: block;
+        z-index: -1;
+        background: rgba(26, 115, 232, 0.2);
+        border-radius: 50%;
+        animation: float 15s linear infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(100vh) scale(0); }
+        100% { transform: translateY(-10vh) scale(1); }
+    }
+
+    .hero {
+        height: 60vh;
+        background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600') no-repeat center center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        position: relative;
+        background-attachment: fixed;
+        transform: scale(1);
+        transition: transform 0.2s ease-out;
+    }
+
+    .hero h1 {
+        font-size: 3em;
+        animation: fadeDown 1.5s ease-out;
+    }
+
+    .content {
+        max-width: 900px;
+        margin: auto;
+        padding: 40px;
+    }
+
+    .section {
+        background: white;
+        margin: 30px 0;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease-out;
+    }
+
+    .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section h2 {
+        margin-bottom: 15px;
+        font-size: 2em;
+        color: #1a73e8;
+    }
+
+    /* Word fade-in animation */
+    .word {
+        opacity: 0;
+        transform: translateY(15px);
+        display: inline-block;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .word.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #1a73e8;
+        color: white;
+        margin-top: 40px;
+        font-size: 0.9em;
+    }
+
+    /* Hero animation */
+    @keyframes fadeDown {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating shapes -->
+<div class="shapes"></div>
+
+<div class="hero" id="hero">
+    <h1>Innovation</h1>
+</div>
+
+<div class="content">
+    <div class="section">
+        <h2>The Spark of Progress</h2>
+        <p>
+            Innovation is not merely a product of technology; it is the heartbeat of human evolution. 
+            It begins with curiosity — the urge to ask "What if?" and to imagine possibilities beyond the obvious. 
+            From ancient tools carved from stone to space exploration, every leap forward began as an idea that dared to challenge the status quo.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Breaking Boundaries</h2>
+        <p>
+            The most profound innovations come when we refuse to be limited by what exists. 
+            When inventors imagined machines that could fly, they were told it was impossible — until the Wright brothers proved otherwise. 
+            When scientists dreamed of decoding the human genome, it was deemed too complex — until we did it in less than two decades. 
+            Boundaries are not walls; they are invitations to expand our thinking.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Shaping the Future</h2>
+        <p>
+            Innovation doesn't just change the world — it builds the future. 
+            Artificial Intelligence, renewable energy, and space colonization are no longer science fiction; they are active frontiers being explored today. 
+            And with each advancement, we open the door to new opportunities, new challenges, and new ways of living.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>The Endless Journey</h2>
+        <p>
+            The journey of innovation is never complete. Every solution gives rise to new questions, every breakthrough reveals new horizons. 
+            It is a constant, evolving process — a collaboration between imagination, determination, and courage. 
+            The greatest innovations are yet to come, waiting for those bold enough to envision them.
+        </p>
+    </div>
+</div>
+
+<footer>
+    &copy;Hussain 2025 Innovation Website. All Rights Reserved.
+</footer>
+
+<script>
+    const sections = document.querySelectorAll('.section');
+    const hero = document.getElementById('hero');
+    const shapesContainer = document.querySelector('.shapes');
+
+    // Create floating shapes
+    for (let i = 0; i < 15; i++) {
+        let shape = document.createElement('span');
+        let size = Math.random() * 60 + 20; 
+        shape.style.width = size + 'px';
+        shape.style.height = size + 'px';
+        shape.style.left = Math.random() * 100 + 'vw';
+        shape.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        shape.style.background = `rgba(${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, 0.2)`;
+        shapesContainer.appendChild(shape);
+    }
+
+    // Scroll reveal for sections
+    const revealOnScroll = () => {
+        const triggerBottom = window.innerHeight * 0.85;
+        sections.forEach(sec => {
+            const sectionTop = sec.getBoundingClientRect().top;
+            if(sectionTop < triggerBottom) {
+                sec.classList.add('visible');
+                animateWords(sec.querySelector('p'));
+            }
+        });
+    }
+
+    // Animate each word in a paragraph
+    function animateWords(paragraph) {
+        if (!paragraph) return;
+        if (paragraph.dataset.animated) return; // Prevent re-animating
+
+        paragraph.dataset.animated = true;
+        const words = paragraph.innerText.split(' ');
+        paragraph.innerHTML = words.map(word => `<span class="word">${word}</span>`).join(' ');
+
+        const spans = paragraph.querySelectorAll('.word');
+        spans.forEach((span, i) => {
+            setTimeout(() => {
+                span.classList.add('show');
+            }, i * 70);
+        });
+    }
+
+    // Zoom background effect
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const scaleAmount = 1 + Math.min(scrollY / 2000, 0.2); 
+        hero.style.transform = `scale(${scaleAmount})`;
+        revealOnScroll();
+    });
+
+    revealOnScroll();
+</script>
+
+</body>
+</html>
